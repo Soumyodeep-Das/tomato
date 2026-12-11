@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Bell,
   Bookmark,
   Briefcase,
   FolderKanban,
@@ -33,6 +34,7 @@ const ICONS: Record<NavIconName, typeof LayoutDashboard> = {
   proposals: Send,
   bookmarks: Bookmark,
   payments: ReceiptText,
+  notifications: Bell,
   profile: UserCog,
   account: Shield,
   publicProfile: UserCheck,

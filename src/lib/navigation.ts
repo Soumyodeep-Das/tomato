@@ -8,6 +8,7 @@ export type NavIconName =
   | "proposals"
   | "bookmarks"
   | "payments"
+  | "notifications"
   | "profile"
   | "account"
   | "publicProfile"
@@ -40,6 +41,11 @@ export function getRoleNavItems(
         label: "Simulated Payments",
         icon: "payments",
       },
+      {
+        href: "/notifications",
+        label: "Notifications",
+        icon: "notifications",
+      },
       { href: "/settings/profile", label: "Profile Settings", icon: "profile" },
       { href: "/settings/account", label: "Account & Security", icon: "account" },
       { href: "/", label: "Marketplace Home", icon: "marketplace" },
@@ -68,6 +74,11 @@ export function getRoleNavItems(
       href: "/freelancer/payments",
       label: "Simulated Earnings",
       icon: "payments",
+    },
+    {
+      href: "/notifications",
+      label: "Notifications",
+      icon: "notifications",
     },
     {
       href: `/freelancers/${profileId}`,

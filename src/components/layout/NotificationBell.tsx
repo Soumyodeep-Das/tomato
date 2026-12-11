@@ -2,8 +2,11 @@
 
 import { Bell } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
+import { toast } from "sonner";
 import { formatDate } from "@/lib/format";
+import { markAllNotificationsReadAction } from "@/server/actions/notifications";
 import type { ShellNotificationItem } from "@/server/dal/shell";
 
 export function NotificationBell({
@@ -13,7 +16,9 @@ export function NotificationBell({
   unreadCount: number;
   recentNotifications: ShellNotificationItem[];
 }) {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const containerRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
 
@@ -74,11 +79,29 @@ export function NotificationBell({
         >
           <div className="flex items-center justify-between border-b border-charcoal/10 px-4 py-3">
             <span className="text-sm font-semibold text-near-black">
-              Notifications
+              Notifications ({unreadCount})
             </span>
-            <span className="font-mono text-xs text-muted">
-              {unreadCount} unread
-            </span>
+            {unreadCount > 0 ? (
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={() => {
+                  startTransition(async () => {
+                    const res = await markAllNotificationsReadAction();
+                    if (!res.success) {
+                      toast.error(res.error.message);
+                      return;
+                    }
+                    router.refresh();
+                  });
+                }}
+                className="text-xs font-medium text-tomato-ink hover:underline cursor-pointer disabled:opacity-50"
+              >
+                Mark all read
+              </button>
+            ) : (
+              <span className="font-mono text-xs text-muted">All read</span>
+            )}
           </div>
 
           {recentNotifications.length === 0 ? (
@@ -117,6 +140,16 @@ export function NotificationBell({
               ))}
             </ul>
           )}
+
+          <div className="border-t border-charcoal/10 px-4 py-2.5 text-center">
+            <Link
+              href="/notifications"
+              onClick={() => setOpen(false)}
+              className="text-xs font-semibold text-tomato-ink hover:underline"
+            >
+              View all notifications
+            </Link>
+          </div>
         </div>
       ) : null}
     </div>
