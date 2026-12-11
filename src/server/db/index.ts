@@ -7,8 +7,9 @@ import {
   type NeonDatabase,
 } from "drizzle-orm/neon-serverless";
 import { getServerEnv } from "@/lib/env";
+import * as schema from "./schema";
 
-type AppSchema = Record<string, never>;
+export type AppSchema = typeof schema;
 export type Database = NeonDatabase<AppSchema>;
 
 const globalForDb = globalThis as unknown as {
@@ -33,7 +34,7 @@ export function getDb(): Database {
       max: 5,
     });
 
-  const db = drizzle({ client: pool });
+  const db = drizzle({ client: pool, schema });
 
   globalForDb.__tomatoPool = pool;
   globalForDb.__tomatoDb = db;
