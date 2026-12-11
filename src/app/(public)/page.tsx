@@ -1,13 +1,12 @@
 import {
   ArrowRight,
   CheckCircle2,
-  Clock,
   FileText,
   Layers,
-  Lock,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { WorkflowShowcase } from "@/components/domain/landing/WorkflowShowcase";
 import { Badge } from "@/components/ui/Badge";
@@ -20,8 +19,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/Card";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
-import { formatBudgetRange, formatCents } from "@/lib/format";
+import { formatBudgetRange } from "@/lib/format";
 import { SAMPLE_CATEGORIES, SAMPLE_PROJECTS } from "@/lib/sample-data";
 
 export default function LandingPage() {
@@ -95,88 +93,17 @@ export default function LandingPage() {
             </dl>
           </div>
 
-          {/* Live Milestone Pipeline Preview Card */}
-          <div className="lg:col-span-5">
-            <Card className="border-charcoal/20 bg-paper p-1.5 shadow-sm">
-              <div className="rounded-lg border border-charcoal/12 bg-warm-white p-5 sm:p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <span className="font-mono text-xs font-medium text-tomato-ink uppercase">
-                      Active Workspace Preview
-                    </span>
-                    <h2 className="mt-1 text-lg font-semibold tracking-tight text-near-black">
-                      Fintech Design System & Audit
-                    </h2>
-                  </div>
-                  <Badge variant="dark" className="font-mono">
-                    {formatCents(480000)}
-                  </Badge>
-                </div>
-
-                <div className="mt-5 space-y-3">
-                  <div className="rounded-lg border border-success/25 bg-success-tint p-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2 text-sm font-semibold text-near-black">
-                        <CheckCircle2
-                          className="h-4 w-4 text-success"
-                          aria-hidden="true"
-                        />
-                        M1 · Token & Contrast Audit
-                      </span>
-                      <span className="font-mono text-xs font-semibold text-success">
-                        {formatCents(140000)}
-                      </span>
-                    </div>
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="text-xs text-charcoal">
-                        Approved · v1 deliverable accepted
-                      </span>
-                      <SimulatedBadge label="SIM-0412" />
-                    </div>
-                  </div>
-
-                  <div className="rounded-lg border border-warning/30 bg-warning-tint p-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2 text-sm font-semibold text-near-black">
-                        <Clock
-                          className="h-4 w-4 text-warning"
-                          aria-hidden="true"
-                        />
-                        M2 · Core Component Primitives
-                      </span>
-                      <span className="font-mono text-xs font-semibold text-near-black">
-                        {formatCents(200000)}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-xs text-charcoal">
-                      Submitted (v2) · Awaiting client review decision
-                    </p>
-                  </div>
-
-                  <div className="rounded-lg border border-charcoal/15 bg-paper p-3.5 opacity-85">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2 text-sm font-medium text-charcoal">
-                        <Lock className="h-4 w-4" aria-hidden="true" />
-                        M3 · Documentation & Handoff
-                      </span>
-                      <span className="font-mono text-xs font-medium text-charcoal">
-                        {formatCents(140000)}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-xs text-muted">
-                      Locked until M2 reaches approved status
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-charcoal/10 pt-4 text-xs text-muted">
-                  <span>Progress: 1 of 3 milestones approved</span>
-                  <span className="font-mono font-semibold text-near-black">
-                    33%
-                  </span>
-                </div>
-              </div>
-            </Card>
+          {/* Hero Illustration */}
+          <div className="flex items-center justify-center lg:col-span-5">
+            <Image
+              src="/landing-page-svg.svg"
+              alt="TOMATO milestone-driven freelance marketplace illustration"
+              width={640}
+              height={640}
+              unoptimized
+              priority
+              className="h-auto w-full max-w-lg"
+            />
           </div>
         </div>
       </section>
