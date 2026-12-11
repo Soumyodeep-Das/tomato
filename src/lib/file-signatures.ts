@@ -55,3 +55,74 @@ export function extensionForImageMime(mime: SupportedImageMime): string {
       return "webp";
   }
 }
+
+const MIME_TO_EXT: Record<string, string> = {
+  "application/pdf": "pdf",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "text/plain": "txt",
+  "text/markdown": "md",
+  "application/zip": "zip",
+  "application/x-zip-compressed": "zip",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+    "docx",
+};
+
+/**
+ * Validates document/archive uploads against declared MIME and magic bytes
+ * where binary headers exist (PDF, ZIP/DOCX, JPEG, PNG, WEBP).
+ */
+export function verifyDocumentPayload(
+  declaredMime: string,
+  bytes: Uint8Array
+): { valid: boolean; extension: string; normalizedMime: string } {
+  const extension = MIME_TO_EXT[declaredMime];
+  if (!extension) {
+    return { valid: false, extension: "", normalizedMime: "" };
+  }
+
+  if (declaredMime.startsWith("image/")) {
+    const imgSig = detectImageSignature(bytes);
+    if (imgSig !== declaredMime) {
+      return { valid: false, extension: "", normalizedMime: "" };
+    }
+    return { valid: true, extension, normalizedMime: declaredMime };
+  }
+
+  if (declaredMime === "application/pdf") {
+    const isPdf =
+      bytes.length >= 4 &&
+      bytes[0] === 0x25 &&
+      bytes[1] === 0x50 &&
+      bytes[2] === 0x44 &&
+      bytes[3] === 0x46; // %PDF
+    return isPdf
+      ? { valid: true, extension, normalizedMime: declaredMime }
+      : { valid: false, extension: "", normalizedMime: "" };
+  }
+
+  if (
+    declaredMime === "application/zip" ||
+    declaredMime === "application/x-zip-compressed" ||
+    declaredMime ===
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  ) {
+    const isZip =
+      bytes.length >= 4 &&
+      bytes[0] === 0x50 &&
+      bytes[1] === 0x4b &&
+      (bytes[2] === 0x03 || bytes[2] === 0x05 || bytes[2] === 0x07); // PK..
+    return isZip
+      ? { valid: true, extension, normalizedMime: declaredMime }
+      : { valid: false, extension: "", normalizedMime: "" };
+  }
+
+  // Plain text / markdown: reject null-byte binary masquerading
+  const hasNullByte = bytes.slice(0, 1024).some((b) => b === 0);
+  if (hasNullByte) {
+    return { valid: false, extension: "", normalizedMime: "" };
+  }
+  return { valid: true, extension, normalizedMime: declaredMime };
+}
+

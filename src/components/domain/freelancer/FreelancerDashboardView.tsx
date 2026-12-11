@@ -55,6 +55,12 @@ export function FreelancerDashboardView({
         <div className="flex flex-wrap items-center gap-3">
           <AvailabilityTogglePill initialStatus={data.availabilityStatus} />
           <Link
+            href="/projects"
+            className={buttonVariants({ variant: "primary", size: "sm" })}
+          >
+            Browse Projects
+          </Link>
+          <Link
             href={`/freelancers/${freelancerId}`}
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >

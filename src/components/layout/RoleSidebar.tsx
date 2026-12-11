@@ -1,6 +1,9 @@
 "use client";
 
 import {
+  Bookmark,
+  FolderKanban,
+  FolderPlus,
   Globe,
   LayoutDashboard,
   LogOut,
@@ -21,6 +24,9 @@ import type { UserRole } from "@/server/auth";
 
 const ICONS: Record<NavIconName, typeof LayoutDashboard> = {
   dashboard: LayoutDashboard,
+  projects: FolderKanban,
+  newProject: FolderPlus,
+  bookmarks: Bookmark,
   profile: UserCog,
   account: Shield,
   publicProfile: UserCheck,

@@ -2,6 +2,9 @@ import type { UserRole } from "@/server/auth";
 
 export type NavIconName =
   | "dashboard"
+  | "projects"
+  | "newProject"
+  | "bookmarks"
   | "profile"
   | "account"
   | "publicProfile"
@@ -15,7 +18,6 @@ export interface RoleNavItem {
 
 /**
  * Returns active navigation links for the given user role.
- * Additional stage routes are added here as each module ships.
  */
 export function getRoleNavItems(
   role: UserRole,
@@ -24,6 +26,12 @@ export function getRoleNavItems(
   if (role === "client") {
     return [
       { href: "/client/dashboard", label: "Dashboard", icon: "dashboard" },
+      { href: "/client/projects", label: "My Projects", icon: "projects" },
+      {
+        href: "/client/projects/new",
+        label: "Post a Project",
+        icon: "newProject",
+      },
       { href: "/settings/profile", label: "Profile Settings", icon: "profile" },
       { href: "/settings/account", label: "Account & Security", icon: "account" },
       { href: "/", label: "Marketplace Home", icon: "marketplace" },
@@ -32,6 +40,12 @@ export function getRoleNavItems(
 
   return [
     { href: "/freelancer/dashboard", label: "Dashboard", icon: "dashboard" },
+    { href: "/projects", label: "Browse Projects", icon: "projects" },
+    {
+      href: "/freelancer/bookmarks",
+      label: "Saved Projects",
+      icon: "bookmarks",
+    },
     {
       href: `/freelancers/${profileId}`,
       label: "Public Profile",

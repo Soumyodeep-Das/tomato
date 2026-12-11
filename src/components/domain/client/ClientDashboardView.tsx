@@ -67,10 +67,16 @@ export function ClientDashboardView({
 
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
-            href="/settings/profile"
+            href="/client/projects"
             className={buttonVariants({ variant: "outline", size: "md" })}
           >
-            Client Profile
+            My Projects
+          </Link>
+          <Link
+            href="/client/projects/new"
+            className={buttonVariants({ variant: "primary", size: "md" })}
+          >
+            Post a Project
           </Link>
         </div>
       </div>

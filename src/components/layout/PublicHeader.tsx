@@ -7,10 +7,10 @@ import { useState } from "react";
 import { buttonVariants } from "@/components/ui/Button";
 
 const NAV_LINKS = [
-  { href: "#categories", label: "Categories" },
-  { href: "#featured-projects", label: "Sample Projects" },
-  { href: "#workflow", label: "Milestone Flow" },
-  { href: "#roles", label: "Clients & Freelancers" },
+  { href: "/projects", label: "Browse Projects", isRoute: true },
+  { href: "#categories", label: "Categories", isRoute: false },
+  { href: "#workflow", label: "Milestone Flow", isRoute: false },
+  { href: "#roles", label: "Clients & Freelancers", isRoute: false },
 ];
 
 export function PublicHeader() {
@@ -43,15 +43,25 @@ export function PublicHeader() {
           aria-label="Primary"
           className="hidden items-center gap-7 md:flex"
         >
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-charcoal transition-colors hover:text-near-black"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) =>
+            item.isRoute ? (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-sm font-medium text-charcoal transition-colors hover:text-near-black"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-sm font-medium text-charcoal transition-colors hover:text-near-black"
+              >
+                {item.label}
+              </a>
+            )
+          )}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
@@ -91,16 +101,27 @@ export function PublicHeader() {
           className="border-t border-charcoal/12 bg-warm-white px-4 py-4 md:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-3">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-md px-2 py-2 text-sm font-medium text-charcoal hover:bg-paper hover:text-near-black"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((item) =>
+              item.isRoute ? (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-md px-2 py-2 text-sm font-medium text-charcoal hover:bg-paper hover:text-near-black"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-md px-2 py-2 text-sm font-medium text-charcoal hover:bg-paper hover:text-near-black"
+                >
+                  {item.label}
+                </a>
+              )
+            )}
             <div className="mt-2 flex flex-col gap-2 border-t border-charcoal/10 pt-3">
               <Link
                 href="/login"

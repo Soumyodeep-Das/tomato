@@ -4,15 +4,19 @@ import { randomUUID } from "node:crypto";
 import {
   detectImageSignature,
   extensionForImageMime,
+  verifyDocumentPayload,
 } from "@/lib/file-signatures";
 import {
   AVATAR_ALLOWED_MIME_TYPES,
   AVATAR_MAX_BYTES,
+  DELIVERABLE_MAX_BYTES,
+  DOCUMENT_ALLOWED_MIME_TYPES,
   getAvatarPublicUrl,
+  PROJECT_ATTACHMENT_MAX_BYTES,
   STORAGE_BUCKETS,
 } from "@/lib/storage";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { requireActionAuth } from "@/server/auth";
+import { requireActionAuth, requireOnboardedAction } from "@/server/auth";
 import {
   actionFail,
   actionOk,
@@ -100,5 +104,123 @@ export async function uploadAvatarAction(
     return actionOk({ path: objectPath, publicUrl });
   } catch (err) {
     return mapErrorToActionResult(err, "Avatar upload failed.");
+  }
+}
+
+async function uploadPrivateDocument(params: {
+  bucket: string;
+  objectPrefix: string;
+  file: FormDataEntryValue | null;
+  maxBytes: number;
+}): Promise<{
+  fileName: string;
+  storagePath: string;
+  mimeType: string;
+  fileSizeBytes: number;
+}> {
+  if (!(params.file instanceof File) || params.file.size === 0) {
+    throw new Error("Please select a valid file.");
+  }
+  if (params.file.size > params.maxBytes) {
+    throw new Error(
+      `File exceeds maximum allowed size (${Math.round(params.maxBytes / (1024 * 1024))} MB).`
+    );
+  }
+  if (
+    !DOCUMENT_ALLOWED_MIME_TYPES.includes(
+      params.file.type as (typeof DOCUMENT_ALLOWED_MIME_TYPES)[number]
+    )
+  ) {
+    throw new Error("Unsupported file type.");
+  }
+
+  const buffer = new Uint8Array(await params.file.arrayBuffer());
+  const verified = verifyDocumentPayload(params.file.type, buffer);
+  if (!verified.valid) {
+    throw new Error("File contents do not match its declared file type.");
+  }
+
+  const objectPath = `${params.objectPrefix}/${randomUUID()}.${verified.extension}`;
+  const admin = createAdminClient();
+
+  const { error: bucketErr } = await admin.storage.getBucket(params.bucket);
+  if (bucketErr) {
+    await admin.storage.createBucket(params.bucket, {
+      public: false,
+      fileSizeLimit: params.maxBytes,
+      allowedMimeTypes: [...DOCUMENT_ALLOWED_MIME_TYPES],
+    });
+  }
+
+  const { error: uploadErr } = await admin.storage
+    .from(params.bucket)
+    .upload(objectPath, buffer, {
+      contentType: verified.normalizedMime,
+      upsert: false,
+    });
+
+  if (uploadErr) {
+    throw new Error("Unable to store uploaded file.");
+  }
+
+  return {
+    fileName: params.file.name.slice(0, 200),
+    storagePath: objectPath,
+    mimeType: verified.normalizedMime,
+    fileSizeBytes: params.file.size,
+  };
+}
+
+export async function uploadProjectAttachmentAction(
+  formData: FormData
+): Promise<
+  ActionResult<{
+    fileName: string;
+    storagePath: string;
+    mimeType: string;
+    fileSizeBytes: number;
+  }>
+> {
+  try {
+    const { profile } = await requireOnboardedAction("client");
+    const uploaded = await uploadPrivateDocument({
+      bucket: STORAGE_BUCKETS.PROJECT_ATTACHMENTS,
+      objectPrefix: `client/${profile.id}`,
+      file: formData.get("file"),
+      maxBytes: PROJECT_ATTACHMENT_MAX_BYTES,
+    });
+    return actionOk(uploaded);
+  } catch (err) {
+    if (err instanceof Error && !("code" in err)) {
+      return actionFail("VALIDATION_ERROR", err.message);
+    }
+    return mapErrorToActionResult(err, "Project attachment upload failed.");
+  }
+}
+
+export async function uploadDeliverableFileAction(
+  formData: FormData
+): Promise<
+  ActionResult<{
+    fileName: string;
+    storagePath: string;
+    mimeType: string;
+    fileSizeBytes: number;
+  }>
+> {
+  try {
+    const { profile } = await requireOnboardedAction("freelancer");
+    const uploaded = await uploadPrivateDocument({
+      bucket: STORAGE_BUCKETS.DELIVERABLES,
+      objectPrefix: `freelancer/${profile.id}`,
+      file: formData.get("file"),
+      maxBytes: DELIVERABLE_MAX_BYTES,
+    });
+    return actionOk(uploaded);
+  } catch (err) {
+    if (err instanceof Error && !("code" in err)) {
+      return actionFail("VALIDATION_ERROR", err.message);
+    }
+    return mapErrorToActionResult(err, "Deliverable upload failed.");
   }
 }
