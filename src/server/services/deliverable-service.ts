@@ -1,5 +1,6 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import type {
   ReviewDeliverableInput,
@@ -10,10 +11,12 @@ import {
   deliverableAttachments,
   deliverableReviews,
   deliverables,
+  freelancerProfiles,
   milestones,
   notifications,
   projectActivityLogs,
   projects,
+  simulatedPayments,
 } from "@/server/db/schema";
 import {
   ConflictError,
@@ -308,10 +311,119 @@ export async function reviewDeliverable(
       },
     });
 
+    let simulatedPaymentId: string | null = null;
+    let projectCompleted = false;
+
+    if (input.decision === "approved" && project.assignedFreelancerId) {
+      const referenceCode = `SIM-${now.getUTCFullYear()}-${randomUUID().slice(0, 8).toUpperCase()}`;
+
+      const [simPayment] = await tx
+        .insert(simulatedPayments)
+        .values({
+          referenceCode,
+          projectId: project.id,
+          milestoneId: milestone.id,
+          clientId: project.clientId,
+          freelancerId: project.assignedFreelancerId,
+          amountCents: milestone.agreedAmountCents,
+          currency: "USD",
+          status: "released_simulated",
+          isSimulated: true,
+          createdAt: now,
+          completedAt: now,
+        })
+        .returning({ id: simulatedPayments.id });
+
+      simulatedPaymentId = simPayment.id;
+
+      await tx.insert(notifications).values({
+        recipientProfileId: project.assignedFreelancerId,
+        type: "simulated_payment_released",
+        title: "Simulated payment recorded",
+        body: `Simulated release ${referenceCode} recorded for M${milestone.sequenceNumber} ("${milestone.title}") on "${project.title}".`,
+        actionUrl: `/projects/${project.id}/history`,
+      });
+
+      await tx.insert(projectActivityLogs).values({
+        projectId: project.id,
+        actorProfileId: clientProfileId,
+        eventType: "simulated_payment.released",
+        entityType: "simulated_payment",
+        entityId: simPayment.id,
+        summary: `Simulated payment ${referenceCode} recorded for M${milestone.sequenceNumber} (academic simulation — no real funds transferred)`,
+        metadata: {
+          milestoneId: milestone.id,
+          amountCents: milestone.agreedAmountCents,
+          referenceCode,
+          isSimulated: true,
+        },
+      });
+
+      const allMilestones = await tx
+        .select({ id: milestones.id, status: milestones.status })
+        .from(milestones)
+        .where(eq(milestones.projectId, project.id));
+
+      if (
+        allMilestones.length > 0 &&
+        allMilestones.every(
+          (m) => m.id === milestone.id || m.status === "approved"
+        )
+      ) {
+        projectCompleted = true;
+
+        await tx
+          .update(projects)
+          .set({
+            status: "completed",
+            completedAt: now,
+            updatedAt: now,
+          })
+          .where(eq(projects.id, project.id));
+
+        await tx
+          .update(freelancerProfiles)
+          .set({
+            completedProjectsCount: sql`${freelancerProfiles.completedProjectsCount} + 1`,
+            updatedAt: now,
+          })
+          .where(eq(freelancerProfiles.profileId, project.assignedFreelancerId));
+
+        await tx.insert(notifications).values([
+          {
+            recipientProfileId: project.clientId,
+            type: "project_completed",
+            title: "Project completed",
+            body: `All milestones on "${project.title}" have been approved. You can now leave a review for the freelancer.`,
+            actionUrl: `/projects/${project.id}/workspace`,
+          },
+          {
+            recipientProfileId: project.assignedFreelancerId,
+            type: "project_completed",
+            title: "Project completed",
+            body: `All milestones on "${project.title}" have been approved and recorded in your project history.`,
+            actionUrl: `/projects/${project.id}/history`,
+          },
+        ]);
+
+        await tx.insert(projectActivityLogs).values({
+          projectId: project.id,
+          actorProfileId: clientProfileId,
+          eventType: "project.completed",
+          entityType: "project",
+          entityId: project.id,
+          summary: `All milestones approved — "${project.title}" marked completed`,
+          metadata: { milestoneCount: allMilestones.length },
+        });
+      }
+    }
+
     return {
       projectId: project.id,
       milestoneId: milestone.id,
       decision: input.decision,
+      simulatedPaymentId,
+      projectCompleted,
     };
   });
 }

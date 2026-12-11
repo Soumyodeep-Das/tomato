@@ -14,6 +14,7 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { DeleteMilestoneButton } from "@/components/domain/milestones/DeleteMilestoneButton";
 import { MilestoneFormDialog } from "@/components/domain/milestones/MilestoneFormDialog";
+import { ProjectReviewForm } from "@/components/domain/reviews/ProjectReviewForm";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
 import {
@@ -161,6 +162,13 @@ async function WorkspaceContent({
           </div>
         </CardContent>
       </Card>
+
+      {data.isOwner && project.status === "completed" && !data.hasReview ? (
+        <ProjectReviewForm
+          projectId={project.id}
+          freelancerName={project.freelancerName}
+        />
+      ) : null}
 
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Milestone Timeline */}
