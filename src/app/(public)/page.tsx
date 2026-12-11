@@ -169,10 +169,10 @@ export default function LandingPage() {
               Browse specialized project categories
             </h2>
           </div>
-          <p className="max-w-md text-sm text-muted">
+          {/* <p className="max-w-md text-sm text-muted">
             Sample categories previewing the marketplace structure wired to
             Neon PostgreSQL in Stages 5 & 10.
-          </p>
+          </p> */}
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
