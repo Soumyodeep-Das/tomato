@@ -124,7 +124,7 @@ export function NotificationsInbox({
           description={
             filter === "unread"
               ? "No unread notifications remain."
-              : "Updates on proposals, deliverables, reviews, and simulated payments will show up here."
+              : "Updates on proposals, deliverables, reviews, and payments will show up here."
           }
         />
       ) : (

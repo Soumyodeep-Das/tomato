@@ -5,6 +5,7 @@ import {
   FileCheck2,
   FolderKanban,
   Inbox,
+  Wallet,
 } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
@@ -53,11 +54,11 @@ export function ClientDashboardView({
       {/* Page Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <Badge variant="tomato" className="mb-2 font-mono uppercase">
+          {/* <Badge variant="tomato" className="mb-2 font-mono uppercase">
             Client Command Center
-          </Badge>
+          </Badge> */}
           <h1 className="text-3xl font-bold tracking-tight text-near-black">
-            Welcome back, {clientName}
+            Welcome back, <span className="text-tomato">{clientName}</span>
           </h1>
           <p className="mt-1 text-sm text-charcoal">
             Review incoming proposals, inspect submitted deliverables, and track
@@ -76,7 +77,7 @@ export function ClientDashboardView({
             href="/client/projects/new"
             className={buttonVariants({ variant: "primary", size: "md" })}
           >
-            Post a Project
+            <span className="text-paper">Post a Project</span>
           </Link>
         </div>
       </div>
@@ -137,20 +138,21 @@ export function ClientDashboardView({
 
         <Card className="border-charcoal/15 bg-near-black text-warm-white">
           <CardHeader className="pb-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-warm-white/70 uppercase">
+            <div className="flex items-center justify-between text-xs font-medium text-muted uppercase">
+              <span>
                 Released Total
               </span>
-              <SimulatedBadge label="Simulated" />
+              <Wallet className="h-4 w-4 text-warning" aria-hidden="true" />
+              {/* <SimulatedBadge label="Simulated" /> */}
             </div>
           </CardHeader>
           <CardContent>
-            <p className="font-mono text-3xl font-bold text-warm-white">
+            <p className="font-mono text-3xl font-bold text-near-black">
               {formatCents(kpis.totalReleasedSimulatedCents)}
             </p>
-            {/* <p className="mt-1 text-xs text-warm-white/70">
-              Academic demo ledger — no real funds
-            </p> */}
+            <p className="mt-1 text-xs text-muted">
+              Amount disbursed to freelancers
+            </p>
           </CardContent>
         </Card>
       </div>

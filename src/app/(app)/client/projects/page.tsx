@@ -85,7 +85,7 @@ async function ClientProjectsContent({
               href="/client/projects/new"
               className={buttonVariants({ variant: "primary", size: "md" })}
             >
-              Post a Project
+              <span className="text-paper">Post a Project</span>
             </Link>
           }
         />
@@ -174,7 +174,7 @@ async function ClientProjectsContent({
                             size: "sm",
                           })}
                         >
-                          Workspace
+                          <span className="text-paper">Workspace</span>
                         </Link>
                       ) : null}
                       <ClientProjectActions
@@ -216,7 +216,7 @@ export default function ClientProjectsPage({
           href="/client/projects/new"
           className={buttonVariants({ variant: "primary", size: "md" })}
         >
-          Post a Project
+          <span className="text-paper">Post a Project</span>
         </Link>
       </div>
 

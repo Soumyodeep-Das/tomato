@@ -44,7 +44,7 @@ export function getRoleNavItems(
       },
       {
         href: "/client/payments",
-        label: "Simulated Payments",
+        label: "Payments",
         icon: "payments",
       },
       {

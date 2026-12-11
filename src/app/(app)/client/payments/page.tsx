@@ -6,7 +6,7 @@ import { requireOnboardedPage } from "@/server/auth";
 import { getRoleSimulatedPayments } from "@/server/dal/payments";
 
 export const metadata: Metadata = {
-  title: "Simulated Payments Ledger",
+  title: "Payments Ledger",
 };
 
 export default function ClientPaymentsPage() {

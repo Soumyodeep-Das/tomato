@@ -375,6 +375,7 @@ export function ProjectForm({
               size="lg"
               disabled={submittingIntent !== null}
               isLoading={submittingIntent === "open"}
+              className="text-paper"
             >
               {submittingIntent === "open"
                 ? "Saving..."

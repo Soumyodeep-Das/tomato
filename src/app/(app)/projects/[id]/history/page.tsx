@@ -92,7 +92,7 @@ async function ProjectHistoryBody({
               {project.status === "completed" ? "Completed" : "In Progress"}
             </Badge>
             <h1 className="mt-2 text-2xl font-bold tracking-tight text-near-black">
-              {project.title} — History & Simulated Payments
+              {project.title} — History & Payments
             </h1>
             <p className="mt-1 text-sm text-muted">
               Client: {project.clientName} · Freelancer:{" "}
