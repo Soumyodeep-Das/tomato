@@ -2,6 +2,7 @@
 
 import {
   Bookmark,
+  Briefcase,
   FolderKanban,
   FolderPlus,
   Globe,
@@ -26,6 +27,7 @@ import type { UserRole } from "@/server/auth";
 const ICONS: Record<NavIconName, typeof LayoutDashboard> = {
   dashboard: LayoutDashboard,
   projects: FolderKanban,
+  activeProjects: Briefcase,
   newProject: FolderPlus,
   proposals: Send,
   bookmarks: Bookmark,

@@ -18,6 +18,10 @@ import {
   submitProposal,
   withdrawProposal,
 } from "@/server/services/proposal-service";
+import {
+  acceptProposal,
+  rejectProposal,
+} from "@/server/services/proposal-acceptance-service";
 
 export async function submitProposalAction(
   payload: unknown
@@ -73,5 +77,55 @@ export async function withdrawProposalAction(
     return actionOk({ withdrawn: true });
   } catch (err) {
     return mapErrorToActionResult(err, "Unable to withdraw proposal.");
+  }
+}
+
+export async function acceptProposalAction(
+  proposalId: string
+): Promise<ActionResult<{ projectId: string }>> {
+  let targetProjectId: string | null = null;
+
+  try {
+    const { profile } = await requireOnboardedAction("client");
+    if (!z.uuid().safeParse(proposalId).success) {
+      return actionFail("VALIDATION_ERROR", "Invalid proposal identifier.");
+    }
+
+    const res = await acceptProposal(profile.id, proposalId);
+    targetProjectId = res.projectId;
+
+    revalidatePath(`/client/projects/${targetProjectId}/proposals`);
+    revalidatePath(`/projects/${targetProjectId}`);
+    revalidatePath(`/projects/${targetProjectId}/workspace`);
+    revalidatePath("/client/projects");
+    revalidatePath("/client/dashboard");
+    revalidatePath("/freelancer/proposals");
+    revalidatePath("/freelancer/projects");
+    revalidatePath("/freelancer/dashboard");
+  } catch (err) {
+    return mapErrorToActionResult(err, "Unable to accept proposal.");
+  }
+
+  redirect(`/projects/${targetProjectId}/workspace`);
+}
+
+export async function rejectProposalAction(
+  proposalId: string
+): Promise<ActionResult<{ rejected: true }>> {
+  try {
+    const { profile } = await requireOnboardedAction("client");
+    if (!z.uuid().safeParse(proposalId).success) {
+      return actionFail("VALIDATION_ERROR", "Invalid proposal identifier.");
+    }
+
+    const res = await rejectProposal(profile.id, proposalId);
+
+    revalidatePath(`/client/projects/${res.projectId}/proposals`);
+    revalidatePath("/client/dashboard");
+    revalidatePath("/freelancer/proposals");
+
+    return actionOk({ rejected: true });
+  } catch (err) {
+    return mapErrorToActionResult(err, "Unable to reject proposal.");
   }
 }

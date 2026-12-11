@@ -3,6 +3,7 @@ import type { UserRole } from "@/server/auth";
 export type NavIconName =
   | "dashboard"
   | "projects"
+  | "activeProjects"
   | "newProject"
   | "proposals"
   | "bookmarks"
@@ -46,6 +47,11 @@ export function getRoleNavItems(
       href: "/freelancer/proposals",
       label: "My Proposals",
       icon: "proposals",
+    },
+    {
+      href: "/freelancer/projects",
+      label: "Active Projects",
+      icon: "activeProjects",
     },
     {
       href: "/freelancer/bookmarks",
