@@ -70,9 +70,15 @@ export const getAppShellData = cache(async (profileId: string) => {
     }).percentage;
   }
 
+  const availabilityStatus =
+    fullProfile?.role === "freelancer"
+      ? (fullProfile.freelancer?.availabilityStatus ?? null)
+      : null;
+
   return {
     unreadCount: unreadResult[0]?.total ?? 0,
     recentNotifications,
     completionPercentage,
+    availabilityStatus,
   };
 });

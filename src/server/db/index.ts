@@ -106,18 +106,18 @@ export async function checkDatabaseHealth(): Promise<{
   latencyMs: number;
   error?: string;
 }> {
-  const startedAt = Date.now();
+  const startedAt = performance.now();
   try {
     const db = getDb();
     await db.execute(sql`SELECT 1 AS ok`);
     return {
       connected: true,
-      latencyMs: Date.now() - startedAt,
+      latencyMs: Math.round(performance.now() - startedAt),
     };
   } catch (err) {
     return {
       connected: false,
-      latencyMs: Date.now() - startedAt,
+      latencyMs: Math.round(performance.now() - startedAt),
       error: normalizeDbErrorMessage(err),
     };
   }

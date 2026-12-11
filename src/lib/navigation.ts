@@ -32,6 +32,11 @@ export function getRoleNavItems(
       { href: "/client/dashboard", label: "Dashboard", icon: "dashboard" },
       { href: "/client/projects", label: "My Projects", icon: "projects" },
       {
+        href: "/client/all-projects",
+        label: "Browse Projects",
+        icon: "marketplace",
+      },
+      {
         href: "/client/projects/new",
         label: "Post a Project",
         icon: "newProject",
@@ -54,7 +59,7 @@ export function getRoleNavItems(
 
   return [
     { href: "/freelancer/dashboard", label: "Dashboard", icon: "dashboard" },
-    { href: "/projects", label: "Browse Projects", icon: "projects" },
+    { href: "/freelancer/all-projects", label: "Browse Projects", icon: "projects" },
     {
       href: "/freelancer/proposals",
       label: "My Proposals",

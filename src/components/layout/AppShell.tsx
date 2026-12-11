@@ -3,9 +3,9 @@
 import { Menu } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useState } from "react";
+import { AvailabilityTogglePill } from "@/components/domain/freelancer/AvailabilityTogglePill";
 import { NotificationBell } from "@/components/layout/NotificationBell";
 import { RoleSidebar } from "@/components/layout/RoleSidebar";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import type { RoleNavItem } from "@/lib/navigation";
 import { getAvatarPublicUrl } from "@/lib/storage";
 import type { AuthenticatedProfile } from "@/server/auth";
@@ -17,6 +17,7 @@ export function AppShell({
   unreadCount,
   recentNotifications,
   completionPercentage,
+  availabilityStatus,
   children,
 }: {
   profile: AuthenticatedProfile;
@@ -24,6 +25,7 @@ export function AppShell({
   unreadCount: number;
   recentNotifications: ShellNotificationItem[];
   completionPercentage: number;
+  availabilityStatus?: "available" | "busy" | "unavailable" | null;
   children: ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -61,12 +63,15 @@ export function AppShell({
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
 
-            <div className="hidden sm:block">
+            {/* <div className="hidden sm:block">
               <SimulatedBadge label="Academic Demo · Simulated Ledger" />
-            </div>
+            </div> */}
           </div>
 
           <div className="flex items-center gap-3">
+            {profile.role === "freelancer" && availabilityStatus ? (
+              <AvailabilityTogglePill initialStatus={availabilityStatus} />
+            ) : null}
             <NotificationBell
               unreadCount={unreadCount}
               recentNotifications={recentNotifications}
@@ -92,7 +97,7 @@ export function AppShell({
                 <p className="max-w-36 truncate text-xs font-semibold text-near-black">
                   {profile.fullName}
                 </p>
-                <p className="font-mono text-[10px] text-muted uppercase">
+                <p className="font-mono text-[10px] text-tomato uppercase">
                   {profile.role}
                 </p>
               </div>

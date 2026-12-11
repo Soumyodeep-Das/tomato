@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { type ReactNode, Suspense } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -6,6 +7,7 @@ import { requireOnboardedPage } from "@/server/auth";
 import { getAppShellData } from "@/server/dal/shell";
 
 async function AuthenticatedShell({ children }: { children: ReactNode }) {
+  await connection();
   const { profile } = await requireOnboardedPage();
   const shellData = await getAppShellData(profile.id);
   const navItems = getRoleNavItems(profile.role, profile.id);
@@ -17,6 +19,7 @@ async function AuthenticatedShell({ children }: { children: ReactNode }) {
       unreadCount={shellData.unreadCount}
       recentNotifications={shellData.recentNotifications}
       completionPercentage={shellData.completionPercentage}
+      availabilityStatus={shellData.availabilityStatus}
     >
       {children}
     </AppShell>

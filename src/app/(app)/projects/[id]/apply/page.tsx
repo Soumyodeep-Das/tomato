@@ -49,7 +49,7 @@ async function ApplyContent({
             no longer open for new proposals.
           </p>
           <Link
-            href="/projects"
+            href="/freelancer/all-projects"
             className={buttonVariants({ variant: "primary", size: "md" })}
           >
             Browse Open Projects

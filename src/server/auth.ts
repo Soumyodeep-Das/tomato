@@ -3,6 +3,7 @@ import "server-only";
 import type { User } from "@supabase/supabase-js";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getDb } from "@/server/db";
@@ -73,6 +74,7 @@ export const getAuthenticatedContext = cache(
  * Page-level guard: redirects unauthenticated visitors to /login.
  */
 export async function requirePageAuth(): Promise<AuthenticatedContext> {
+  await connection();
   const ctx = await getAuthenticatedContext();
   if (!ctx) {
     redirect("/login");

@@ -22,7 +22,7 @@ export async function toggleBookmarkAction(
 
     const result = await toggleBookmark(profile.id, projectId);
 
-    revalidatePath("/projects");
+    revalidatePath("/freelancer/all-projects");
     revalidatePath(`/projects/${projectId}`);
     revalidatePath("/freelancer/bookmarks");
     revalidatePath("/freelancer/dashboard");

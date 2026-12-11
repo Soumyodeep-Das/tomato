@@ -47,7 +47,8 @@ export async function createProjectAction(
 
     revalidatePath("/client/projects");
     revalidatePath("/client/dashboard");
-    revalidatePath("/projects");
+    revalidatePath("/freelancer/all-projects");
+    revalidatePath("/client/all-projects");
   } catch (err) {
     return mapErrorToActionResult(err, "Unable to create project.");
   }
@@ -80,7 +81,8 @@ export async function updateProjectAction(
     revalidatePath("/client/projects");
     revalidatePath(`/client/projects/${projectId}/edit`);
     revalidatePath(`/projects/${projectId}`);
-    revalidatePath("/projects");
+    revalidatePath("/freelancer/all-projects");
+    revalidatePath("/client/all-projects");
 
     return actionOk({ projectId });
   } catch (err) {
@@ -102,7 +104,8 @@ export async function publishProjectAction(
     revalidatePath("/client/projects");
     revalidatePath("/client/dashboard");
     revalidatePath(`/projects/${projectId}`);
-    revalidatePath("/projects");
+    revalidatePath("/freelancer/all-projects");
+    revalidatePath("/client/all-projects");
 
     return actionOk({ published: true });
   } catch (err) {
@@ -124,7 +127,8 @@ export async function closeProjectAction(
     revalidatePath("/client/projects");
     revalidatePath("/client/dashboard");
     revalidatePath(`/projects/${projectId}`);
-    revalidatePath("/projects");
+    revalidatePath("/freelancer/all-projects");
+    revalidatePath("/client/all-projects");
 
     return actionOk({ closed: true });
   } catch (err) {

@@ -35,7 +35,7 @@ async function FreelancerProjectsContent() {
         description="Once a client accepts one of your proposals, your milestone contract will appear here."
         action={
           <Link
-            href="/projects"
+            href="/freelancer/all-projects"
             className={buttonVariants({ variant: "primary", size: "md" })}
           >
             Browse Open Projects

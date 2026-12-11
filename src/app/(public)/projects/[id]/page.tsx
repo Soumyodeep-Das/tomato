@@ -61,7 +61,11 @@ async function ProjectDetailContent({
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <Link
-        href="/projects"
+        href={
+          caller?.role === "client"
+            ? "/client/all-projects"
+            : "/freelancer/all-projects"
+        }
         className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal hover:text-near-black"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />

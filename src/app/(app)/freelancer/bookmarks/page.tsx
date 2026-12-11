@@ -25,7 +25,7 @@ async function BookmarksContent() {
         description="Browse open marketplace projects and click the bookmark icon to save them here for later."
         action={
           <Link
-            href="/projects"
+            href="/freelancer/all-projects"
             className={buttonVariants({ variant: "primary", size: "md" })}
           >
             Browse Projects
@@ -57,7 +57,7 @@ export default function FreelancerBookmarksPage() {
           </p>
         </div>
         <Link
-          href="/projects"
+          href="/freelancer/all-projects"
           className={buttonVariants({ variant: "outline", size: "md" })}
         >
           Browse All Projects

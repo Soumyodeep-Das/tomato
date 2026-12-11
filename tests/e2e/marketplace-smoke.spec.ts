@@ -54,6 +54,9 @@ test.describe("TOMATO Public & Security Route Smoke Suite", () => {
     page,
   }) => {
     for (const protectedPath of [
+      "/projects",
+      "/freelancer/all-projects",
+      "/client/all-projects",
       "/client/dashboard",
       "/freelancer/dashboard",
       "/client/payments",
@@ -74,7 +77,7 @@ test.describe("TOMATO Public & Security Route Smoke Suite", () => {
     expect(res.status()).toBe(401);
   });
 
-  test("projects discovery page and health endpoint load live Neon data with zero runtime errors", async ({
+  test("health endpoint loads live Neon status and /projects redirects guests to login", async ({
     page,
     request,
   }) => {
@@ -89,11 +92,9 @@ test.describe("TOMATO Public & Security Route Smoke Suite", () => {
     expect(healthJson.database?.connected).toBe(true);
 
     await page.goto("/projects");
+    await expect(page).toHaveURL(/\/login\?next=%2Fprojects/);
     await expect(
-      page.getByRole("heading", { name: /Browse Scoped Projects/i })
-    ).toBeVisible();
-    await expect(
-      page.getByRole("combobox", { name: /Category/i })
+      page.getByRole("heading", { name: /Sign in/i })
     ).toBeVisible();
 
     expect(errors).toEqual([]);

@@ -7,9 +7,9 @@ import {
   FileWarning,
   Lock,
   Send,
+  Wallet,
 } from "lucide-react";
 import Link from "next/link";
-import { AvailabilityTogglePill } from "@/components/domain/freelancer/AvailabilityTogglePill";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
 import {
@@ -20,7 +20,6 @@ import {
   CardTitle,
 } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { formatBudgetRange, formatCents, formatDate } from "@/lib/format";
 import type { FreelancerDashboardData } from "@/server/dal/freelancer-dashboard";
 
@@ -40,11 +39,11 @@ export function FreelancerDashboardView({
       {/* Header + Availability */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <Badge variant="tomato" className="mb-2 font-mono uppercase">
+          {/* <Badge variant="tomato" className="mb-2 font-mono uppercase">
             Freelancer Workspace
-          </Badge>
+          </Badge> */}
           <h1 className="text-3xl font-bold tracking-tight text-near-black">
-            Welcome back, {freelancerName}
+            Welcome back, <span className="text-tomato">{freelancerName}</span>
           </h1>
           <p className="mt-1 text-sm text-charcoal">
             Track active milestone contracts, address review feedback, and manage
@@ -53,12 +52,12 @@ export function FreelancerDashboardView({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <AvailabilityTogglePill initialStatus={data.availabilityStatus} />
+          
           <Link
-            href="/projects"
+            href="/freelancer/all-projects"
             className={buttonVariants({ variant: "primary", size: "sm" })}
           >
-            Browse Projects
+            <span className="text-paper">Browse Projects</span>
           </Link>
           <Link
             href={`/freelancers/${freelancerId}`}
@@ -84,7 +83,7 @@ export function FreelancerDashboardView({
             href="/settings/profile"
             className={buttonVariants({ variant: "primary", size: "sm" })}
           >
-            Complete Profile
+            <span className="text-paper">Complete Profile</span>
           </Link>
         </div>
       ) : null}
@@ -142,20 +141,18 @@ export function FreelancerDashboardView({
           </CardContent>
         </Card>
 
-        <Card className="border-charcoal/15 bg-near-black text-warm-white">
+        <Card className="border-charcoal/15">
           <CardHeader className="pb-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-warm-white/70 uppercase">
-                Simulated Earnings
-              </span>
-              <SimulatedBadge label="Simulated" />
+            <div className="flex items-center justify-between text-xs font-medium text-muted uppercase">
+              <span>Total Earnings</span>
+              <Wallet className="h-4 w-4 text-warning" aria-hidden="true" />
             </div>
           </CardHeader>
           <CardContent>
-            <p className="font-mono text-3xl font-bold text-warm-white">
+            <p className="font-mono text-3xl font-bold text-near-black">
               {formatCents(kpis.totalEarnedSimulatedCents)}
             </p>
-            <p className="mt-1 text-xs text-warm-white/70">
+            <p className="mt-1 text-xs text-muted">
               Released on approved milestones
             </p>
           </CardContent>

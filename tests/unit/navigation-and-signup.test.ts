@@ -43,11 +43,15 @@ describe("role navigation & direct email/password signup", () => {
     );
 
     expect(clientItems).toContain("/client/dashboard");
+    expect(clientItems).toContain("/client/all-projects");
     expect(clientItems).not.toContain("/freelancer/dashboard");
+    expect(clientItems).not.toContain("/freelancer/all-projects");
 
     expect(freelancerItems).toContain("/freelancer/dashboard");
+    expect(freelancerItems).toContain("/freelancer/all-projects");
     expect(freelancerItems).toContain("/freelancers/p-2");
     expect(freelancerItems).not.toContain("/client/dashboard");
+    expect(freelancerItems).not.toContain("/client/all-projects");
   });
 
   it("creates auto-confirmed user without verification email and signs in", async () => {

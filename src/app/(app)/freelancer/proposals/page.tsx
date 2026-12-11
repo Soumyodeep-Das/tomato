@@ -79,7 +79,7 @@ async function ProposalsTrackerContent({
           description="Browse open projects and submit a structured milestone proposal to start working with clients."
           action={
             <Link
-              href="/projects"
+              href="/freelancer/all-projects"
               className={buttonVariants({ variant: "primary", size: "md" })}
             >
               Browse Projects
@@ -206,7 +206,7 @@ export default function FreelancerProposalsPage({
           </p>
         </div>
         <Link
-          href="/projects"
+          href="/freelancer/all-projects"
           className={buttonVariants({ variant: "primary", size: "md" })}
         >
           Find Projects

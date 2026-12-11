@@ -21,9 +21,11 @@ function isProtectedProjectSubroute(pathname: string): boolean {
 
 function isProtectedPath(pathname: string): boolean {
   return (
+    pathname === "/projects" ||
     PROTECTED_PATH_PREFIXES.some(
       (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-    ) || isProtectedProjectSubroute(pathname)
+    ) ||
+    isProtectedProjectSubroute(pathname)
   );
 }
 

@@ -18,10 +18,12 @@ export interface FilterSkillOption {
 }
 
 export function ProjectFilters({
+  basePath = "/freelancer/all-projects",
   categories,
   skills,
   initialValues,
 }: {
+  basePath?: string;
   categories: FilterCategoryOption[];
   skills: FilterSkillOption[];
   initialValues: {
@@ -58,7 +60,7 @@ export function ProjectFilters({
     if (sort && sort !== "newest") params.set("sort", sort);
 
     const qs = params.toString();
-    router.push(qs ? `/projects?${qs}` : "/projects");
+    router.push(qs ? `${basePath}?${qs}` : basePath);
   }
 
   function resetFilters() {
@@ -70,7 +72,7 @@ export function ProjectFilters({
     setMaxBudget("");
     setStatus("open");
     setSort("newest");
-    router.push("/projects");
+    router.push(basePath);
   }
 
   return (
