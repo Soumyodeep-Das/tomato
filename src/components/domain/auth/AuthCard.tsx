@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/Card";
 
 export interface AuthCardProps {
   title: string;
@@ -17,9 +17,9 @@ export function AuthCard({
   return (
     <Card className="w-full max-w-md border-charcoal/20 shadow-sm">
       <CardHeader className="pb-5">
-        <CardTitle className="text-2xl font-bold tracking-tight">
+        <h1 className="text-2xl font-bold leading-snug tracking-tight text-near-black">
           {title}
-        </CardTitle>
+        </h1>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
