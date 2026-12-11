@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import Link from "next/link";
 import { WorkflowShowcase } from "@/components/domain/landing/WorkflowShowcase";
 import { Badge } from "@/components/ui/Badge";
 import { buttonVariants } from "@/components/ui/Button";
@@ -427,8 +428,14 @@ export default function LandingPage() {
                   </li>
                 </ul>
               </div>
-              <div className="mt-8 border-t border-warm-white/15 pt-5 text-xs text-warm-white/65">
-                Authentication & onboarding for client accounts arrive in Stages 3 & 6.
+              <div className="mt-8 border-t border-warm-white/15 pt-5">
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-tomato hover:underline"
+                >
+                  <span>Create a client account</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
 
@@ -461,8 +468,14 @@ export default function LandingPage() {
                   </li>
                 </ul>
               </div>
-              <div className="mt-8 border-t border-charcoal/12 pt-5 text-xs text-muted">
-                Authentication & onboarding for freelancer accounts arrive in Stages 3 & 6.
+              <div className="mt-8 border-t border-charcoal/12 pt-5">
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-tomato-ink hover:underline"
+                >
+                  <span>Create a freelancer account</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>

@@ -55,18 +55,18 @@ export function PublicHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="#roles"
+          <Link
+            href="/login"
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
-            How It Works
-          </a>
-          <a
-            href="#workflow"
+            Sign In
+          </Link>
+          <Link
+            href="/register"
             className={buttonVariants({ variant: "primary", size: "sm" })}
           >
-            Explore Platform
-          </a>
+            Get Started
+          </Link>
         </div>
 
         <button
@@ -102,20 +102,20 @@ export function PublicHeader() {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-2 border-t border-charcoal/10 pt-3">
-              <a
-                href="#roles"
+              <Link
+                href="/login"
                 onClick={() => setMenuOpen(false)}
                 className={buttonVariants({ variant: "outline", size: "md" })}
               >
-                How It Works
-              </a>
-              <a
-                href="#workflow"
+                Sign In
+              </Link>
+              <Link
+                href="/register"
                 onClick={() => setMenuOpen(false)}
                 className={buttonVariants({ variant: "primary", size: "md" })}
               >
-                Explore Platform
-              </a>
+                Get Started
+              </Link>
             </div>
           </nav>
         </div>
