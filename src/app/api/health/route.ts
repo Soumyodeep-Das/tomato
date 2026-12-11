@@ -1,19 +1,24 @@
 import { connection } from "next/server";
+import { checkDatabaseHealth } from "@/server/db";
 
 /**
- * Health check endpoint verifying Next.js runtime readiness.
- * Database connectivity check will be added in Stage 4.
+ * Health check endpoint verifying Next.js runtime and live Neon PostgreSQL connectivity.
  */
 export async function GET() {
   await connection();
+  const dbHealth = await checkDatabaseHealth();
 
   return Response.json(
     {
-      ok: true,
+      ok: dbHealth.connected,
       service: "tomato",
-      status: "healthy",
+      status: dbHealth.connected ? "healthy" : "degraded",
+      database: {
+        connected: dbHealth.connected,
+        latencyMs: dbHealth.latencyMs,
+      },
       timestamp: new Date().toISOString(),
     },
-    { status: 200 }
+    { status: dbHealth.connected ? 200 : 503 }
   );
 }
