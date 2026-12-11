@@ -9,20 +9,24 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       <header className="border-b border-charcoal/12 bg-warm-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <Link
-            href="/"
-            className="flex items-center gap-2.5 text-near-black transition-opacity hover:opacity-85"
-          >
-            <Image
-              src="/logo.png"
-              alt="TOMATO"
-              width={28}
-              height={28}
-              className="h-7 w-7 rounded-md object-contain"
-            />
-            <span className="text-base font-bold tracking-tight">
-              TOMATO<span className="text-tomato">.</span>
+          href="/"
+          className="flex items-end gap-2.5 text-near-black transition-opacity hover:opacity-85"
+        >
+          <Image
+            src="/logo.png"
+            alt="TOMATO"
+            width={64}
+            height={64}
+            priority
+            className="h-12 w-12 rounded-md object-contain"
+          />
+          <span className="text-3xl font-bold tracking-tight">
+            TOMATO
+            <span className="text-tomato" aria-hidden="true">
+              .
             </span>
-          </Link>
+          </span>
+        </Link>
 
           <Link
             href="/"
@@ -39,7 +43,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       </main>
 
       <footer className="border-t border-charcoal/10 bg-warm-white py-4 text-center text-xs text-muted">
-        TOMATO Academic Marketplace — Authentication powered by Supabase Auth
+        TOMATO — Powered by Supabase Auth
       </footer>
     </div>
   );

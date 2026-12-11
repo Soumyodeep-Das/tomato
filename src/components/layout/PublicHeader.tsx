@@ -7,7 +7,7 @@ import { useState } from "react";
 import { buttonVariants } from "@/components/ui/Button";
 
 const NAV_LINKS = [
-  { href: "/projects", label: "Browse Projects", isRoute: true },
+  // { href: "/projects", label: "Browse Projects", isRoute: true },
   { href: "#categories", label: "Categories", isRoute: false },
   { href: "#workflow", label: "Milestone Flow", isRoute: false },
   { href: "#roles", label: "Clients & Freelancers", isRoute: false },

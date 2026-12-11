@@ -90,7 +90,7 @@ export function LoginForm({
           variant="primary"
           size="lg"
           isLoading={isPending}
-          className="w-full"
+          className="w-full text-paper"
         >
           {isPending ? "Signing in..." : "Sign in"}
         </Button>

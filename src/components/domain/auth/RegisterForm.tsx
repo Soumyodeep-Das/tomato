@@ -65,7 +65,7 @@ export function RegisterForm() {
           variant="primary"
           size="lg"
           isLoading={isPending}
-          className="w-full"
+          className="w-full text-paper"
         >
           {isPending ? "Creating account..." : "Create account"}
         </Button>

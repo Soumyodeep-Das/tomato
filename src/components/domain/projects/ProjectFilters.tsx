@@ -198,8 +198,8 @@ export function ProjectFilters({
               <span>Reset</span>
             </Button>
             <Button type="submit" variant="primary" size="md">
-              <Search className="h-4 w-4" aria-hidden="true" />
-              <span>Apply</span>
+              <Search className="h-4 w-4 text-paper" aria-hidden="true" />
+              <span className="text-paper">Apply</span>
             </Button>
           </div>
         </div>

@@ -20,7 +20,7 @@ export function AuthCard({
         <h1 className="text-2xl font-bold leading-snug tracking-tight text-near-black">
           {title}
         </h1>
-        <CardDescription>{description}</CardDescription>
+        {/* <CardDescription>{description}</CardDescription> */}
       </CardHeader>
       <CardContent className="space-y-5">
         {children}
