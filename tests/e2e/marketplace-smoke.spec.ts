@@ -7,7 +7,9 @@ test.describe("TOMATO Public & Security Route Smoke Suite", () => {
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
 
-    await page.goto("/");
+    const response = await page.goto("/");
+    expect(response?.headers()["x-content-type-options"]).toBe("nosniff");
+    expect(response?.headers()["x-frame-options"]).toBe("DENY");
 
     await expect(
       page.getByRole("banner").getByRole("link", { name: /TOMATO/i })
