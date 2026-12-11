@@ -1,61 +1,54 @@
-import Image from "next/image";
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
-import { signOutAction } from "@/server/actions/auth";
+import { type ReactNode, Suspense } from "react";
+import { AppShell } from "@/components/layout/AppShell";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { getRoleNavItems } from "@/lib/navigation";
+import { requireOnboardedPage } from "@/server/auth";
+import { getAppShellData } from "@/server/dal/shell";
+
+async function AuthenticatedShell({ children }: { children: ReactNode }) {
+  const { profile } = await requireOnboardedPage();
+  const shellData = await getAppShellData(profile.id);
+  const navItems = getRoleNavItems(profile.role, profile.id);
+
+  return (
+    <AppShell
+      profile={profile}
+      navItems={navItems}
+      unreadCount={shellData.unreadCount}
+      recentNotifications={shellData.recentNotifications}
+      completionPercentage={shellData.completionPercentage}
+    >
+      {children}
+    </AppShell>
+  );
+}
+
+function AppShellFallback() {
+  return (
+    <div className="flex min-h-screen bg-paper">
+      <div className="hidden w-64 shrink-0 border-r border-charcoal/12 bg-warm-white p-5 lg:block">
+        <Skeleton className="h-8 w-32" />
+        <div className="mt-8 space-y-3">
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
+        </div>
+      </div>
+      <div className="flex-1">
+        <div className="h-16 border-b border-charcoal/12 bg-warm-white px-6" />
+        <div className="mx-auto max-w-6xl space-y-6 p-8">
+          <Skeleton className="h-10 w-64" />
+          <Skeleton className="h-48 w-full rounded-xl" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-near-black">
-      <header className="border-b border-charcoal/12 bg-warm-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6">
-            <Link href="/dashboard" className="flex items-center gap-2.5">
-              <Image
-                src="/logo.png"
-                alt="TOMATO"
-                width={28}
-                height={28}
-                className="h-7 w-7 rounded-md object-contain"
-              />
-              <span className="text-base font-bold tracking-tight">
-                TOMATO<span className="text-tomato">.</span>
-              </span>
-            </Link>
-
-            <nav aria-label="Workspace" className="hidden items-center gap-5 sm:flex">
-              <Link
-                href="/dashboard"
-                className="text-sm font-medium text-charcoal hover:text-near-black"
-              >
-                Dashboard
-              </Link>
-              <Link
-                href="/settings/profile"
-                className="text-sm font-medium text-charcoal hover:text-near-black"
-              >
-                Profile
-              </Link>
-              <Link
-                href="/settings/account"
-                className="text-sm font-medium text-charcoal hover:text-near-black"
-              >
-                Account
-              </Link>
-            </nav>
-          </div>
-
-          <form action={signOutAction}>
-            <Button type="submit" variant="outline" size="sm">
-              Sign out
-            </Button>
-          </form>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-        {children}
-      </main>
-    </div>
+    <Suspense fallback={<AppShellFallback />}>
+      <AuthenticatedShell>{children}</AuthenticatedShell>
+    </Suspense>
   );
 }

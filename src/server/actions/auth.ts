@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getPublicEnv } from "@/lib/env";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import {
   forgotPasswordSchema,
@@ -87,36 +88,40 @@ export async function registerAction(
     };
   }
 
-  const { NEXT_PUBLIC_APP_URL } = getPublicEnv();
-  const supabase = await createClient();
-
-  const { data, error } = await supabase.auth.signUp({
+  const admin = createAdminClient();
+  const { error: createError } = await admin.auth.admin.createUser({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: {
-      emailRedirectTo: `${NEXT_PUBLIC_APP_URL}/auth/callback?next=/dashboard`,
-    },
+    email_confirm: true,
   });
 
-  if (error) {
+  if (createError) {
+    const isDuplicate =
+      createError.message.toLowerCase().includes("already") ||
+      createError.message.toLowerCase().includes("exists");
     return {
       status: "error",
-      message: error.message || "Unable to create account. Please try again.",
+      message: isDuplicate
+        ? "An account with this email already exists. Please sign in instead."
+        : createError.message || "Unable to create account. Please try again.",
     };
   }
 
-  // If email verification is enabled in Supabase, session is null until verified.
-  if (!data.session) {
+  const supabase = await createClient();
+  const { error: signInError } = await supabase.auth.signInWithPassword({
+    email: parsed.data.email,
+    password: parsed.data.password,
+  });
+
+  if (signInError) {
     return {
-      status: "success",
-      requiresEmailVerification: true,
-      email: parsed.data.email,
+      status: "error",
       message:
-        "Account created. Check your inbox for a verification link before signing in.",
+        "Account created, but automatic sign-in failed. Please sign in with your new credentials.",
     };
   }
 
-  redirect("/dashboard");
+  redirect("/onboarding");
 }
 
 export async function forgotPasswordAction(

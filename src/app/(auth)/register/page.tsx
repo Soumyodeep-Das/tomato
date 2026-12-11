@@ -11,7 +11,7 @@ export default function RegisterPage() {
   return (
     <AuthCard
       title="Create your TOMATO account"
-      description="Register with email or Google, then select your Client or Freelancer role during onboarding."
+      description="Sign up with email and password, then select your Client or Freelancer role during onboarding."
       footer={
         <>
           Already have an account?{" "}
