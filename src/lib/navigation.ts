@@ -4,6 +4,7 @@ export type NavIconName =
   | "dashboard"
   | "projects"
   | "newProject"
+  | "proposals"
   | "bookmarks"
   | "profile"
   | "account"
@@ -41,6 +42,11 @@ export function getRoleNavItems(
   return [
     { href: "/freelancer/dashboard", label: "Dashboard", icon: "dashboard" },
     { href: "/projects", label: "Browse Projects", icon: "projects" },
+    {
+      href: "/freelancer/proposals",
+      label: "My Proposals",
+      icon: "proposals",
+    },
     {
       href: "/freelancer/bookmarks",
       label: "Saved Projects",
