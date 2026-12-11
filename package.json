@@ -3,17 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NODE_USE_ENV_PROXY=1 next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "NODE_USE_ENV_PROXY=1 next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run tests/unit",
     "test:e2e": "playwright test",
     "test:integration": "vitest run tests/integration",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx src/server/db/seed.ts"
+    "db:migrate": "NODE_USE_ENV_PROXY=1 drizzle-kit migrate",
+    "db:seed": "NODE_USE_ENV_PROXY=1 tsx src/server/db/seed.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",

@@ -1,6 +1,7 @@
 import { Briefcase, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { ProjectCard } from "@/components/domain/projects/ProjectCard";
 import { ProjectFilters } from "@/components/domain/projects/ProjectFilters";
@@ -39,6 +40,7 @@ async function DiscoveryContent({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await connection();
   const rawParams = await searchParams;
   const parsedFilters = projectDiscoveryFilterSchema.parse({
     q: typeof rawParams.q === "string" ? rawParams.q : undefined,

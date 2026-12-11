@@ -73,4 +73,29 @@ test.describe("TOMATO Public & Security Route Smoke Suite", () => {
     );
     expect(res.status()).toBe(401);
   });
+
+  test("projects discovery page and health endpoint load live Neon data with zero runtime errors", async ({
+    page,
+    request,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+
+    const healthRes = await request.get("/api/health");
+    expect(healthRes.status()).toBe(200);
+    const healthJson = (await healthRes.json()) as {
+      database?: { connected?: boolean };
+    };
+    expect(healthJson.database?.connected).toBe(true);
+
+    await page.goto("/projects");
+    await expect(
+      page.getByRole("heading", { name: /Browse Scoped Projects/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("combobox", { name: /Category/i })
+    ).toBeVisible();
+
+    expect(errors).toEqual([]);
+  });
 });

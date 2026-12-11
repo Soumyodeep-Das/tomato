@@ -10,6 +10,7 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { z } from "zod";
 import { BookmarkButton } from "@/components/domain/projects/BookmarkButton";
@@ -39,6 +40,7 @@ async function ProjectDetailContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) {
     notFound();

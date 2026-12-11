@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { z } from "zod";
 import { Badge } from "@/components/ui/Badge";
@@ -36,6 +37,7 @@ async function FreelancerProfileContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) {
     notFound();
