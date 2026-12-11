@@ -25,9 +25,9 @@ export function PublicFooter() {
               acceptance, dependency-enforced milestones, and versioned
               deliverable reviews.
             </p>
-            <div className="mt-4">
+            {/* <div className="mt-4">
               <SimulatedBadge label="Academic Demo — Simulated Payments Only" />
-            </div>
+            </div> */}
           </div>
 
           <nav
@@ -82,7 +82,8 @@ export function PublicFooter() {
               <ul className="mt-3 space-y-2.5 text-sm text-warm-white/85">
                 <li>Server-Enforced Rules</li>
                 <li>Versioned Deliverables</li>
-                <li>Simulated Ledger</li>
+                {/* <li>Simulated Ledger</li> */}
+                <li>Ledger</li>
               </ul>
             </div>
           </nav>
@@ -93,8 +94,9 @@ export function PublicFooter() {
             TOMATO Marketplace — Milestone & Deliverable Management Platform.
           </p>
           <p>
-            No real financial transactions, payment gateways, or escrow are
-            implemented.
+            {/* No real financial transactions, payment gateways, or escrow are
+            implemented. */}
+            All the Rights Reserved 2026 © TheFifthLab 
           </p>
         </div>
       </div>

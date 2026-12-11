@@ -21,17 +21,17 @@ export function PublicHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-near-black transition-opacity hover:opacity-85"
+          className="flex items-end gap-2.5 text-near-black transition-opacity hover:opacity-85"
         >
           <Image
             src="/logo.png"
             alt="TOMATO"
-            width={32}
-            height={32}
+            width={64}
+            height={64}
             priority
-            className="h-8 w-8 rounded-md object-contain"
+            className="h-12 w-12 rounded-md object-contain"
           />
-          <span className="text-lg font-bold tracking-tight">
+          <span className="text-3xl font-bold tracking-tight">
             TOMATO
             <span className="text-tomato" aria-hidden="true">
               .
@@ -48,7 +48,7 @@ export function PublicHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-charcoal transition-colors hover:text-near-black"
+                className="text-md font-medium text-charcoal transition-colors hover:text-tomato"
               >
                 {item.label}
               </Link>
@@ -56,7 +56,7 @@ export function PublicHeader() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-charcoal transition-colors hover:text-near-black"
+                className="text-md font-medium text-charcoal transition-colors hover:text-tomato"
               >
                 {item.label}
               </a>
@@ -75,7 +75,7 @@ export function PublicHeader() {
             href="/register"
             className={buttonVariants({ variant: "primary", size: "sm" })}
           >
-            Get Started
+            <span className="text-warm-white">Get Started</span>
           </Link>
         </div>
 

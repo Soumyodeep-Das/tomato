@@ -25,8 +25,8 @@ export default function LandingPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="border-b border-charcoal/12 bg-warm-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+      <section className="min-h-screen border-b border-charcoal/12 bg-warm-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-48">
           <div className="lg:col-span-7">
             {/* <Badge variant="tomato" className="mb-5">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -53,7 +53,7 @@ export default function LandingPage() {
                 href="#workflow"
                 className={buttonVariants({ variant: "primary", size: "lg" })}
               >
-                <span>Explore Milestone Flow</span>
+                <span className="text-warm-white">Explore Milestone Flow</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
@@ -83,10 +83,12 @@ export default function LandingPage() {
               </div>
               <div>
                 <dt className="text-xs font-medium tracking-wide text-muted uppercase">
-                  Ledger Mode
+                  {/* Ledger Mode */}
+                  Transactions
                 </dt>
                 <dd className="mt-1 font-mono text-lg font-semibold text-near-black">
-                  Simulated Only
+                  {/* Simulated Only */}
+                  Milestone-Based
                 </dd>
               </div>
             </dl>
@@ -224,9 +226,9 @@ export default function LandingPage() {
                 Projects structured for milestone delivery
               </h2>
             </div>
-            <Badge variant="neutral" className="w-fit font-mono">
+            {/* <Badge variant="neutral" className="w-fit font-mono">
               Static Stage 2 Showcase
-            </Badge>
+            </Badge> */}
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">

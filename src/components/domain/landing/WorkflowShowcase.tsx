@@ -127,9 +127,9 @@ export function WorkflowShowcase() {
       <div className="flex flex-col justify-between rounded-2xl border border-charcoal/15 bg-paper p-6 sm:p-8 lg:col-span-7">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <Badge variant="tomato" className="font-mono">
+            <p className="font-mono text-tomato">
               Stage {activeStage.step} · {activeStage.actor}
-            </Badge>
+            </p>
             <span className="font-mono text-xs text-muted">
               {activeStage.stateTransition}
             </span>
