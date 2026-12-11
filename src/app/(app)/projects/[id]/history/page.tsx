@@ -80,7 +80,7 @@ async function ProjectHistoryBody({
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Project Workspace
         </Link>
-        <SimulatedBadge label="Academic Payment Simulation" />
+        <SimulatedBadge label="Payment Simulation" />
       </div>
 
       <Card className="p-6">

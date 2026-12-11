@@ -18,6 +18,7 @@ export interface RoleNavItem {
   href: string;
   label: string;
   icon: NavIconName;
+  openInNewTab?: boolean;
 }
 
 /**
@@ -53,7 +54,7 @@ export function getRoleNavItems(
       },
       { href: "/settings/profile", label: "Profile Settings", icon: "profile" },
       { href: "/settings/account", label: "Account & Security", icon: "account" },
-      { href: "/", label: "Marketplace Home", icon: "marketplace" },
+      // { href: "/", label: "Marketplace Home", icon: "marketplace" },
     ];
   }
 
@@ -77,7 +78,7 @@ export function getRoleNavItems(
     },
     {
       href: "/freelancer/payments",
-      label: "Simulated Earnings",
+      label: "Earnings",
       icon: "payments",
     },
     {
@@ -89,9 +90,10 @@ export function getRoleNavItems(
       href: `/freelancers/${profileId}`,
       label: "Public Profile",
       icon: "publicProfile",
+      openInNewTab: true,
     },
     { href: "/settings/profile", label: "Profile Settings", icon: "profile" },
     { href: "/settings/account", label: "Account & Security", icon: "account" },
-    { href: "/", label: "Marketplace Home", icon: "marketplace" },
+    // { href: "/", label: "Marketplace Home", icon: "marketplace" },
   ];
 }

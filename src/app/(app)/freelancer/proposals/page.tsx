@@ -126,7 +126,7 @@ async function ProposalsTrackerContent({
                             size: "sm",
                           })}
                         >
-                          Open Workspace
+                          <span className="text-paper">Open Workspace</span>
                         </Link>
                       ) : null}
                     </div>
@@ -209,7 +209,7 @@ export default function FreelancerProposalsPage({
           href="/freelancer/all-projects"
           className={buttonVariants({ variant: "primary", size: "md" })}
         >
-          Find Projects
+          <span className="text-paper">Find Projects</span>
         </Link>
       </div>
 

@@ -66,7 +66,7 @@ function SidebarContent({
           <Link
             href="/dashboard"
             onClick={onNavigate}
-            className="flex items-center gap-2.5 text-near-black"
+            className="flex items-end gap-2.5 text-near-black"
           >
             <Image
               src="/logo.png"
@@ -75,7 +75,7 @@ function SidebarContent({
               height={28}
               className="h-7 w-7 rounded-md object-contain"
             />
-            <span className="text-base font-bold tracking-tight">
+            <span className="text-xl font-bold tracking-tight">
               TOMATO<span className="text-tomato">.</span>
             </span>
           </Link>
@@ -97,6 +97,8 @@ function SidebarContent({
               <Link
                 key={item.href}
                 href={item.href}
+                target={item.openInNewTab ? "_blank" : undefined}
+                rel={item.openInNewTab ? "noopener noreferrer" : undefined}
                 onClick={onNavigate}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(

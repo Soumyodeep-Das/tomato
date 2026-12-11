@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { Info, ReceiptText } from "lucide-react";
+import { ReceiptText, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { formatCents, formatDate } from "@/lib/format";
 
 export interface SimulatedPaymentRow {
@@ -42,35 +41,28 @@ export function SimulatedPaymentsTable({
 }) {
   return (
     <div className="space-y-6">
-      {/* Mandatory Academic Simulation Disclaimer Banner */}
-      <Card className="border-warning/35 bg-warning-tint/45 p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <Info
-              className="mt-0.5 h-5 w-5 shrink-0 text-warning"
-              aria-hidden="true"
-            />
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-sm font-semibold text-near-black">
-                  Academic Payment Simulation Notice
-                </h2>
-                <SimulatedBadge />
-              </div>
-              <p className="text-xs leading-relaxed text-charcoal">
-                Every ledger entry on TOMATO is a deterministic database record
-                generated upon client milestone approval. No real escrow,
-                banking API, or actual currency transfer occurs.
+      <Card className="border-charcoal/15 bg-near-black p-5 text-warm-white sm:p-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-warm-white/10 text-tomato">
+              <Wallet className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div className="space-y-0.5">
+              <h2 className="text-sm font-semibold text-near-black">
+                {role === "client" ? "Client Disbursement Summary" : "Freelancer Payout Summary"}
+              </h2>
+              <p className="text-xs text-near-black/70">
+                {records.length}{" "}
+                {records.length === 1 ? "milestone record" : "milestone records"} recorded on approved deliverables
               </p>
             </div>
           </div>
-          <div className="text-right">
-            <p className="text-xs uppercase tracking-wide text-muted">
-              {role === "client"
-                ? "Simulated Budget Released"
-                : "Simulated Earnings Recorded"}
+
+          <div className="text-left sm:text-right">
+            <p className="text-xs tracking-wide text-tomato/70 uppercase">
+              {role === "client" ? "Budget Released" : "Earnings Recorded"}
             </p>
-            <p className="font-mono text-2xl font-bold text-near-black">
+            <p className="mt-0.5 font-mono text-2xl font-bold text-success sm:text-3xl">
               {formatCents(totalReleasedCents)}
             </p>
           </div>

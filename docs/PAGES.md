@@ -110,9 +110,9 @@
 |---|---|
 | **Access Level** | Authenticated + Onboarded |
 | **User Role** | `freelancer` only |
-| **Primary Purpose** | Central workspace showing active assigned projects, pending proposals, milestone deadlines, rejected deliverables needing revision, availability toggle, profile completion meter, and simulated earnings summary. |
-| **UI Components** | `AvailabilityTogglePill`, `ProfileCompletionBanner`, `KpiSummaryStrip` (Active Projects, Pending Proposals, Milestones Ready/Rejected, Simulated Earnings), `ActionRequiredMilestones`, `ActiveProjectsGrid`, `BookmarkedProjectsPreview`. |
-| **Data Required** | Freelancer profile completion %, availability status, active projects, pending/rejected milestones, proposal counts, simulated earnings totals. |
+| **Primary Purpose** | Central workspace showing active assigned projects, pending proposals, milestone deadlines, rejected deliverables needing revision, availability toggle, profile completion meter, and earnings summary. |
+| **UI Components** | `AvailabilityTogglePill`, `ProfileCompletionBanner`, `KpiSummaryStrip` (Active Projects, Pending Proposals, Milestones Ready/Rejected, Earnings), `ActionRequiredMilestones`, `ActiveProjectsGrid`, `BookmarkedProjectsPreview`. |
+| **Data Required** | Freelancer profile completion %, availability status, active projects, pending/rejected milestones, proposal counts, earnings totals. |
 | **Available Actions** | Toggle availability (`available`/`busy`/`unavailable`), navigate to deliverable submission, browse projects (`/projects`), update profile. |
 | **States** | *Loading:* Skeleton grid. *Empty:* Prompt to browse open projects and submit a first proposal. *Error:* Retry boundary. |
 

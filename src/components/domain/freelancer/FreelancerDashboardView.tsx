@@ -61,6 +61,8 @@ export function FreelancerDashboardView({
           </Link>
           <Link
             href={`/freelancers/${freelancerId}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className={buttonVariants({ variant: "outline", size: "sm" })}
           >
             Public Profile

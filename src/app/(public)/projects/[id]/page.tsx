@@ -142,7 +142,7 @@ async function ProjectDetailContent({
                         size: "sm",
                       })}
                     >
-                      Open Workspace
+                      <span className="text-paper">Open Workspace</span>
                     </Link>
                   ) : null}
                 </>

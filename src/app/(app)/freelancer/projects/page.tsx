@@ -94,7 +94,7 @@ async function FreelancerProjectsContent() {
                   href={`/projects/${project.id}/workspace`}
                   className={buttonVariants({ variant: "primary", size: "sm" })}
                 >
-                  Open Workspace
+                  <span className="text-paper">Open Workspace</span>
                 </Link>
                 <Link
                   href={`/projects/${project.id}/history`}

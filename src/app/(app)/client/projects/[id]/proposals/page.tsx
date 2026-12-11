@@ -82,7 +82,7 @@ async function ProjectProposalsContent({
                 href={`/projects/${project.id}/workspace`}
                 className={buttonVariants({ variant: "primary", size: "sm" })}
               >
-                Open Workspace
+                <span className="text-paper">Open Workspace</span>
               </Link>
             ) : null}
           </div>
@@ -115,6 +115,8 @@ async function ProjectProposalsContent({
                         <CardTitle className="text-xl">
                           <Link
                             href={`/freelancers/${proposal.freelancerId}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="hover:text-tomato-ink hover:underline"
                           >
                             {proposal.freelancerName}

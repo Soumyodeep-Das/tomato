@@ -6,7 +6,7 @@ import { requireOnboardedPage } from "@/server/auth";
 import { getRoleSimulatedPayments } from "@/server/dal/payments";
 
 export const metadata: Metadata = {
-  title: "Simulated Earnings Ledger",
+  title: "Earnings Ledger",
 };
 
 export default function FreelancerPaymentsPage() {
@@ -33,10 +33,10 @@ async function FreelancerPaymentsBody() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-near-black">
-          Simulated Earnings Ledger
+          Earnings Ledger
         </h1>
         <p className="mt-1 text-sm text-muted">
-          Academic record of simulated milestone payouts approved by clients.
+          Record of simulated milestone payouts approved by clients.
         </p>
       </div>
 

@@ -33,10 +33,10 @@ async function ClientPaymentsBody() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-near-black">
-          Simulated Payments Ledger
+          Payments Ledger
         </h1>
         <p className="mt-1 text-sm text-muted">
-          Academic record of simulated milestone releases across your projects.
+          Record of milestone releases across your projects.
         </p>
       </div>
 

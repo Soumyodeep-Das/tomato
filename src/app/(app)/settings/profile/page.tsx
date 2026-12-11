@@ -64,6 +64,8 @@ async function ProfileSettingsContent() {
           <ProfileCompletionCard completion={completion} />
           <Link
             href={`/freelancers/${fullProfile.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className={buttonVariants({
               variant: "outline",
               size: "md",

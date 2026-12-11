@@ -392,7 +392,7 @@ export default function LandingPage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-tomato-ink" aria-hidden="true" />
-                    <span>Address rejection notes via versioned resubmissions and track simulated earnings.</span>
+                    <span>Address rejection notes via versioned resubmissions and track earnings.</span>
                   </li>
                 </ul>
               </div>

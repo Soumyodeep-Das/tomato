@@ -114,7 +114,7 @@ export function EditClientProfileForm({
           />
 
           <div className="flex justify-end border-t border-charcoal/12 pt-4">
-            <Button type="submit" variant="primary" size="md" isLoading={saving}>
+            <Button type="submit" variant="primary" size="md" isLoading={saving} className="text-paper">
               {saving ? "Saving..." : "Save Profile"}
             </Button>
           </div>
