@@ -29,10 +29,10 @@ export default function LandingPage() {
       <section className="border-b border-charcoal/12 bg-warm-white">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
           <div className="lg:col-span-7">
-            <Badge variant="tomato" className="mb-5">
+            {/* <Badge variant="tomato" className="mb-5">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               <span>Milestone-Driven Freelance Marketplace</span>
-            </Badge>
+            </Badge> */}
 
             <h1 className="text-4xl font-bold tracking-tight text-near-black sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
               Scope clear work.{" "}
