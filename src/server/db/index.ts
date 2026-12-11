@@ -1,5 +1,6 @@
 import "server-only";
 
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { neon, Pool } from "@neondatabase/serverless";
 import { sql } from "drizzle-orm";
 import { drizzle as drizzleHttp } from "drizzle-orm/neon-http";
@@ -17,6 +18,10 @@ const globalForDb = globalThis as unknown as {
   __tomatoPool?: Pool;
   __tomatoDb?: Database;
 };
+
+if (typeof setDefaultAutoSelectFamilyAttemptTimeout === "function") {
+  setDefaultAutoSelectFamilyAttemptTimeout(3000);
+}
 
 function shouldUseHttpTransport(): boolean {
   if (process.env.NEON_TRANSPORT === "http") {
