@@ -18,7 +18,7 @@ import {
   CardTitle,
 } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
+// import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 import { formatBudgetRange, formatCents, formatDate } from "@/lib/format";
 import {
   type ClientDashboardData,

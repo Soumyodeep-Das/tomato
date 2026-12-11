@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
+// import { SimulatedBadge } from "@/components/ui/SimulatedBadge";
 
 export function PublicFooter() {
   return (

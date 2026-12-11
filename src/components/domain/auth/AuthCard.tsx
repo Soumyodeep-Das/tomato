@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/Card";
+import { Card, CardContent,
+  //  CardDescription, 
+   CardHeader } from "@/components/ui/Card";
 
 export interface AuthCardProps {
   title: string;
@@ -10,7 +12,7 @@ export interface AuthCardProps {
 
 export function AuthCard({
   title,
-  description,
+  // description,
   children,
   footer,
 }: AuthCardProps) {
